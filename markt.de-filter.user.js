@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         markt.de Anzeigen-Verwaltung + uBlock Sync
 // @namespace    https://tampermonkey.net/
-// @version      1.8
+// @version      1.9
 // @description  Anzeigen ausblenden, verwalten, löschen und mit uBlock Filterliste syncen
 // @match        https://*.markt.de/*
 // @grant        none
@@ -49,7 +49,7 @@
         btn.textContent = '✕ ausblenden';
         btn.className = BTN_CLASS;
 
-        Object.assign(btn.style, { position: 'absolute', bottom: '5px', right: '5px', zIndex: 9999, fontSize: '12px', cursor: 'pointer' });
+        Object.assign(btn.style, { position: 'absolute', bottom: '8px', right: '60px', zIndex: 9999, fontSize: '12px', cursor: 'pointer' });
 
         btn.onclick = e => { e.stopPropagation(); hideLi(li, id); };
         li.appendChild(btn);
