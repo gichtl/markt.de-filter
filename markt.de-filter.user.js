@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         markt.de Anzeigen-Verwaltung + uBlock Sync
 // @namespace    https://tampermonkey.net/
-// @version      1.9
+// @version      1.10
 // @description  Anzeigen ausblenden, verwalten, löschen und mit uBlock Filterliste syncen
 // @match        https://*.markt.de/*
 // @grant        none
@@ -67,7 +67,9 @@
         Object.assign(overlay.style, { position: 'fixed', inset: 0, background: 'rgba(0,0,0,.6)', zIndex: 20000, display: 'flex', alignItems: 'center', justifyContent: 'center' });
 
         const box = document.createElement('div');
-        Object.assign(box.style, { background: '#fff', width: '520px', maxHeight: '70vh', overflow: 'auto', padding: '15px', borderRadius: '6px', fontFamily: 'sans-serif' });
+        Object.assign(box.style, { background: '#fff', width: '520px', maxHeight: '70vh', overflow: 'auto', padding: '15px', borderRadius: '6px', fontFamily: 'sans-serif',
+                                             position: 'relative' // WICHTIG: damit absolute-Positionierungen innerhalb der Box funktionieren
+                                 });
 
         const title = document.createElement('h3'); title.textContent = 'Ausgeblendete Anzeigen';
         box.appendChild(title);
@@ -134,10 +136,29 @@
         };
 
         // Close
+        /*
         const closeBtn = document.createElement('button');
         closeBtn.textContent = 'Schließen';
         closeBtn.style.marginLeft = '10px';
         closeBtn.onclick = () => overlay.remove();
+        */
+
+        const closeBtn = document.createElement('button');
+        closeBtn.innerHTML = '&times;'; // HTML für „×“
+        Object.assign(closeBtn.style, {
+            position: 'absolute',
+            top: '8px',
+            right: '8px',
+            background: 'transparent',
+            border: 'none',
+            fontSize: '20px',
+            cursor: 'pointer'
+        });
+        closeBtn.onclick = () => {
+            overlay.remove();
+            document.removeEventListener('keydown', escListener);
+            overlay.removeEventListener('click', clickOutsideListener);
+        };
 
         box.appendChild(exportBtn);
         box.appendChild(clearBtn);
@@ -146,6 +167,26 @@
 
         overlay.appendChild(box);
         document.body.appendChild(overlay);
+
+        // ------------------- ESC-Taste schließt -------------------
+        function escListener(e) {
+            if (e.key === 'Escape' && document.getElementById('tm-manager')) {
+                document.getElementById('tm-manager').remove();
+                document.removeEventListener('keydown', escListener);
+                overlay.removeEventListener('click', clickOutsideListener);
+            }
+        }
+        document.addEventListener('keydown', escListener);
+
+        // ------------------- Klick außerhalb schließt -------------------
+        function clickOutsideListener(e) {
+            if (!box.contains(e.target)) {
+                overlay.remove();
+                document.removeEventListener('keydown', escListener);
+                overlay.removeEventListener('click', clickOutsideListener);
+            }
+        }
+        overlay.addEventListener('click', clickOutsideListener);
     }
 
     function addManagerButton() {
