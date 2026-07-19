@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         markt.de Anzeigen-Verwaltung + uBlock Sync
 // @namespace    https://tampermonkey.net/
-// @version      1.10
+// @version      1.11
 // @description  Anzeigen ausblenden, verwalten, löschen und mit uBlock Filterliste syncen
 // @match        https://*.markt.de/*
 // @grant        none
@@ -45,14 +45,41 @@
 
         li.style.position ||= 'relative';
 
-        const btn = document.createElement('button');
-        btn.textContent = '✕ ausblenden';
-        btn.className = BTN_CLASS;
+        const bar =
+            li.querySelector(".clsy-c-result-list-item__buttons") ||
+            li.querySelector(".clsy-c-result-list-item__content-bottom-right");
 
+        if (!bar) return;
+
+
+        const btn = document.createElement('button');
+        //btn.textContent = '✕ ausblenden';
+        //btn.className = BTN_CLASS;
+        btn.textContent = "🚫";
+        btn.className = "tm-hide-btn";
+        btn.title = "Ausblenden";
+
+        btn.style.cssText = `
+                margin-left:3px;
+                width:33px;
+                height:33px;
+                cursor:pointer;
+                // background:#c00;
+                color:#fff;
+                // border:none;
+                border:2px solid #8C415C;
+                border-radius:4px;
+            `;
+/*
         Object.assign(btn.style, { position: 'absolute', bottom: '8px', right: '60px', zIndex: 9999, fontSize: '12px', cursor: 'pointer' });
+*/
+        
+
+
 
         btn.onclick = e => { e.stopPropagation(); hideLi(li, id); };
-        li.appendChild(btn);
+        // li.appendChild(btn);
+        bar.appendChild(btn);
     }
 
     function process(root = document) { root.querySelectorAll(LI_SELECTOR).forEach(addHideButton); }
