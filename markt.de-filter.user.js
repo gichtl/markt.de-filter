@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         markt.de Anzeigen-Verwaltung + uBlock Sync
 // @namespace    https://tampermonkey.net/
-// @version      1.12
+// @version      1.13
 // @description  Anzeigen ausblenden, verwalten, löschen und mit uBlock Filterliste syncen
 // @match        https://*.markt.de/*
 // @grant        none
@@ -78,15 +78,15 @@
           right: '60px',
           width: '28px',
           height: '28px',
-          zIndex: 9999,
-          fontSize: '12px',
+          zIndex: 3,
+          fontSize: '14px',
           cursor: 'pointer',
           boxSizing: 'border-box',
           border: '2px solid #8C415C',
-          borderRadius: '50%',
+          borderRadius: '20%',
           backgroundColor: 'white'
           });
-            
+
         btn.onclick = e => { e.stopPropagation(); hideLi(li, id); };
         li.appendChild(btn);
         //bar.appendChild(btn);
