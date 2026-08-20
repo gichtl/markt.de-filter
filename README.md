@@ -28,16 +28,19 @@ Die Checkbox "Eigene Filter aktivieren" nicht vergessen zu aktivieren.
 
 
 
-### 2) Danach Tampermonkey installieren.
-https://www.tampermonkey.net/
+### 2) Danach Violentmonkey installieren.
+https://violentmonkey.github.io/
    
-Tampermonkey bietet eine Umgebung um komfortabel Userscripte im Browser laufen zu lassen.
+Violentmonkey bietet eine Umgebung um komfortabel Userscripte im Browser laufen zu lassen.
 
 
 ### 3) Nun das markt.de-filter-script installieren.
 Dazu einfach das Script von dieser seite hier laden oder auf https://github.com/gichtl/markt.de-filter/raw/refs/heads/main/markt.de-filter.user.js klicken.\
-Dann öffnet sich Tampermonkey und fragt ob das Skript installiert werden soll. Das bestätigen.
+Dann öffnet sich Vilentmonkey und fragt ob das Skript installiert werden soll. Das bestätigen.
 
 ## Benutzung
-Fortan wird bei allen Anzeigen in der rechten unteren Ecke "X ausblenden" angezeigt. Klickt man darauf so verschwindet die Anzeige auf Nimmerwiedersehen.\
+Fortan wird bei allen Anzeigen rechts unten "❌" angezeigt.
+<img width="525" height="184" alt="Filterskript" src="https://github.com/user-attachments/assets/2edae92d-a4dd-4d17-bb81-c6781244be13" />
+
+Klickt man darauf so verschwindet die Anzeige auf Nimmerwiedersehen.\
 Gleichzeitig erscheint ganz rechts unten auf der Seite "Anzeigen Verwalten". Dort kann man die gelöschten Anzeigen wieder rückgängig machen, oder auch die gesammelten Filter in die Zwischenablage kopieren und bei uBlock origin unter "Meine FIlter" anfügen und dort einfacher verwalten. Danach kann man die so übertragenen Filter in dem Script löschen.
