@@ -17,7 +17,10 @@ markt.de##.clsy-c-search-topads
 
 ! pushup und vip ausblenden (optional)
 !markt.de##.markt_upselling_pushup
-!markt.de##.markt_upselling_vipBorder
+!markt.de##.clsy-indicator-vip:upward(li)
+
+! *** KI Bilder ***
+markt.de##.clsy-indicator-aigen:upward(li)
 
 ! Länder Filter
 markt.de##.clsy-c-result-list-item:has-text(/Asia|\bAsien|Viet|Thai/i)
@@ -40,6 +43,7 @@ Dann öffnet sich Vilentmonkey und fragt ob das Skript installiert werden soll. 
 
 ## Benutzung
 Fortan wird bei allen Anzeigen rechts unten "❌" angezeigt.
+
 <img width="525" height="184" alt="Filterskript" src="https://github.com/user-attachments/assets/2edae92d-a4dd-4d17-bb81-c6781244be13" />
 
 Klickt man darauf so verschwindet die Anzeige auf Nimmerwiedersehen.\
