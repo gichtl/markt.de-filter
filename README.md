@@ -44,7 +44,7 @@ Dann öffnet sich Vilentmonkey und fragt ob das Skript installiert werden soll. 
 ## Benutzung
 Fortan wird bei allen Anzeigen rechts unten "❌" angezeigt.
 
-<img width="525" height="184" alt="Filterskript" src="https://github.com/user-attachments/assets/2edae92d-a4dd-4d17-bb81-c6781244be13" />
+<img width="562" height="200" alt="Filterskript" src="https://github.com/user-attachments/assets/ece31af4-c545-49b2-a2f6-339b49e76cf0" />
 
-Klickt man darauf so verschwindet die Anzeige auf Nimmerwiedersehen.\
-Gleichzeitig erscheint ganz rechts unten auf der Seite "Anzeigen Verwalten". Dort kann man die gelöschten Anzeigen wieder rückgängig machen, oder auch die gesammelten Filter in die Zwischenablage kopieren und bei uBlock origin unter "Meine FIlter" anfügen und dort einfacher verwalten. Danach kann man die so übertragenen Filter in dem Script löschen.
+Klickt man darauf so verschwindet die Anzeige auf Nimmerwiedersehen. So kann man ähnlich wie bei Tinder die lästigen Anzeigen alle wegswipen.\
+Gleichzeitig erscheint ganz rechts unten auf der Seite "Anzeigen Verwalten". Dort kann man die gelöschten Anzeigen wieder rückgängig machen, oder auch die gesammelten Filter in die Zwischenablage kopieren und bei uBlock origin unter "Meine Filter" anfügen und dort einfacher verwalten. Danach kann man die übertragenen Filter in dem Script löschen und dort die Liste klein halten.
