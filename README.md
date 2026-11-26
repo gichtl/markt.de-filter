@@ -47,4 +47,9 @@ Fortan wird bei allen Anzeigen rechts unten "❌" angezeigt.
 <img width="562" height="200" alt="Filterskript" src="https://github.com/user-attachments/assets/ece31af4-c545-49b2-a2f6-339b49e76cf0" />
 
 Klickt man darauf so verschwindet die Anzeige auf Nimmerwiedersehen. So kann man ähnlich wie bei Tinder die lästigen Anzeigen alle wegswipen.\
-Gleichzeitig erscheint ganz rechts unten auf der Seite "Anzeigen Verwalten". Dort kann man die gelöschten Anzeigen wieder rückgängig machen, oder auch die gesammelten Filter in die Zwischenablage kopieren und bei uBlock origin unter "Meine Filter" anfügen und dort einfacher verwalten. Danach kann man die übertragenen Filter in dem Script löschen und dort die Liste klein halten.
+Gleichzeitig erscheint ganz rechts unten auf der Seite "Anzeigen Verwalten". Dort kann man die gelöschten Anzeigen wieder rückgängig machen.
+
+## Datenhaltung
+Die Filter sind nur innerhalb vom Browser gespeichert. Um die dauerhaft zu behalten kann man die entweder unter "Anzeigen Verwalten" per "uBlock-Export" in die Zwischenablage kopieren und bei uBlock unter "Meine Filter" anfügen. Oder man verwendet "uBlock Sync (Download)", was die Filter in eine Datei schreibt. Diese kann man anschließend im uBlock per "Importieren und ergänzen ..." anfügen.
+
+Im Anschluß löscht man mit "alle Filter löschen" die übertragenen Filter und hält damit die Liste klein.
